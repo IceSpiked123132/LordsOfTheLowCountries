@@ -1257,6 +1257,8 @@ const NL = {
   "Provinces you own: {} of {}. Reach {} to win.": "Provincies in bezit: {0} van de {1}. Haal er {2} om te winnen.",
   "+1 province": "+1 provincie",
   "Classic, 1350 to 1400": "Klassiek, 1350 tot 1400",
+  "British Isles": "Britse Eilanden",
+  "Big map, playtest": "Grote kaart, speeltest",
   "Level up, pick cards": "Level omhoog, kies kaarten",
   "Tip {} of {}": "Tip {0} van {1}",
   "Skip tips": "Tips overslaan",
@@ -5326,13 +5328,14 @@ function drawStartMap() {
 let chosenMode = "campaign";
 try { chosenMode = localStorage.getItem("lords-mode") === "fortune" ? "fortune" : "campaign"; } catch (e) {}
 function renderMode() {
-  document.getElementById("mode").innerHTML = [["campaign", T`Campaign`, T`Classic, 1350 to 1400`], ["fortune", T`Fortune 🃏`, T`Level up, pick cards`]]
+  document.getElementById("mode").innerHTML = [["campaign", T`Campaign`, T`Classic, 1350 to 1400`], ["fortune", T`Fortune 🃏`, T`Level up, pick cards`], ["isles", T`British Isles`, T`Big map, playtest`]]
     .map(([id, label, sub]) => `<button class="${id === chosenMode ? "on" : ""}" data-mode="${id}">${label}<small>${sub}</small></button>`).join("");
   renderDifficulty();
 }
 document.getElementById("mode").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-mode]");
   if (!b) return;
+  if (b.dataset.mode === "isles") { location.href = "isles.html"; return; }   // the British Isles playtest is its own page, with its own saves
   chosenMode = b.dataset.mode;
   try { localStorage.setItem("lords-mode", chosenMode); } catch (e) {}
   newGameArmed = false;

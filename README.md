@@ -70,3 +70,12 @@ These use a free [Supabase](https://supabase.com) database and stay hidden until
 
 The game only sends anonymous game starts and endings (no player ID, no cookies), names typed into
 the leaderboard, and feedback messages. Raw data and feedback are visible in the Supabase dashboard.
+
+## British Isles playtest (`isles.html`)
+
+The third tab on the start screen ("British Isles") opens `isles.html`, a separate build of the game on a much bigger map
+(153 provinces, 33 computer realms, the UK and Ireland from real county boundaries) so it can be playtested next to the original.
+It has its own saves (`lords-isles-save-v1`, `lords-isles-fortune-v1`), sends nothing online (no leaderboard, statistics or
+feedback, so no database changes) and has an "Original map" tab that goes back to `index.html`.
+Its source is in `source/isles/` (a copy of the work branch). Rebuild with
+`PLAYTEST=1 python3 source/isles/build.py map-data source/isles/template.html isles.html`.
